@@ -1,0 +1,31 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "publish mcwasm",
+      "type": "shell",
+      "command": "dotnet publish mcwasm/mcwasm.csproj -c Release && rm -rf frontend/app/assets/_framework && cp -r mcwasm/bin/Release/net10.0/publish/wwwroot/_framework frontend/app/assets/_framework",
+      "group": "build",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "frontend dev server",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": {
+        "cwd": "${workspaceFolder}/frontend"
+      },
+      "group": "build",
+      "isBackground": true,
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    }
+  ]
+}
